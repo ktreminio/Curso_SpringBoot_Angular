@@ -1,0 +1,19 @@
+server:
+  port: 5005
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/task-manager
+    username: postgres
+    password: 12345678
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  application:
+    name: task-manager
