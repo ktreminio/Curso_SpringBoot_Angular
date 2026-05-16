@@ -21,4 +21,4 @@ jwt:
   secret:
     key: 475d0a62b0a1492bb9c8166cba04650fc02cea00f72141b2a94ae946dca3bbe7
   time:
-    expiration: 1800000
+    expiration: 3600000
