@@ -7,7 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Entity
 @Getter @Setter
@@ -23,8 +24,9 @@ public class Task {
     private String description;
     @Enumerated(EnumType.STRING)
     private StatusTaskEnum status;
-    private LocalDateTime dueDate;
-    private LocalDateTime createdAt;
+    private LocalDate dueDate;
+    private LocalTime dueTime;
+    private LocalDate createdAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")

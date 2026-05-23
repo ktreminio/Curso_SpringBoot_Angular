@@ -6,7 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Getter @Setter
 @AllArgsConstructor
@@ -15,5 +16,7 @@ public class TaskRequestDTO {
     private String title;
     private String description;
     private StatusTaskEnum status;
-    private LocalDateTime dueDate;
+    private LocalDate dueDate;
+    private LocalTime dueTime;
+    private Integer categoryId;
 }
