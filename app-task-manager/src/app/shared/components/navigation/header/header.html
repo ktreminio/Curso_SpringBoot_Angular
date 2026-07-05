@@ -1,0 +1,35 @@
+<header>
+  <mat-toolbar color="primary">
+    @if (!fixedInViewport) {
+      <button mat-icon-button (click)="onToggleSidenav()">
+        <mat-icon>menu</mat-icon>
+      </button>
+    }
+    <div>
+      <a mat-icon-button routerLink="/task"><mat-icon>task</mat-icon></a>
+    </div>
+    <div>
+      <a routerLink="/task">TASK</a>
+    </div>
+    <span class="spacer"></span>
+    <div [matMenuTriggerFor]="accountMenu" class="userName">
+      <!--{{userProfile?.username}}-->
+    </div>
+    <div>
+      <button mat-icon-button [matMenuTriggerFor]="accountMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #accountMenu="matMenu">
+        <button mat-menu-item>
+          <mat-icon>face</mat-icon>
+          <!-- <span>{{userProfile?.firstName}} {{userProfile?.lastName}}</span> -->
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="signOut()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-toolbar>
+</header>

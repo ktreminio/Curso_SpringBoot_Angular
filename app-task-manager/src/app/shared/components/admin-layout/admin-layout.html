@@ -1,0 +1,20 @@
+<app-header
+  (sidenavToggle)="sidenav.toggle()"
+  [fixedInViewport]="fixedInViewport"
+>
+</app-header>
+<mat-sidenav-container>
+  <mat-sidenav
+    #sidenav
+    role="navigation"
+    [mode]="mode"
+    [opened]="opened"
+    [fixedInViewport]="fixedInViewport"
+    [fixedTopGap]="layoutGap"
+  >
+  <app-sidenav
+    (sidenavClose)="sidenav.close()"
+    [fixedInViewport]="fixedInViewport"
+  ></app-sidenav>
+  </mat-sidenav>
+</mat-sidenav-container>

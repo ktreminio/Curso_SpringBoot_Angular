@@ -1,0 +1,14 @@
+<mat-nav-list>
+  <mat-list-item routerLink="/task" (click)="onSidenavClose()">
+    <div class="item" [routerLinkActive]="['is-active']">
+      <mat-icon>people_alt</mat-icon>
+      <span class="nav-caption">Task</span>
+    </div>
+  </mat-list-item>
+  <mat-list-item routerLink="/category" (click)="onSidenavClose()">
+    <div class="item" [routerLinkActive]="['is-active']">
+      <mat-icon>auto_stories</mat-icon>
+      <span class="nav-caption">Category</span>
+    </div>
+  </mat-list-item>
+</mat-nav-list>
