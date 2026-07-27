@@ -6,9 +6,9 @@
 <mat-sidenav-container>
   <mat-sidenav
     #sidenav
+    class="menu sidenav-navigation"
     role="navigation"
     [mode]="mode"
-    [opened]="opened"
     [fixedInViewport]="fixedInViewport"
     [fixedTopGap]="layoutGap"
   >
@@ -17,4 +17,9 @@
     [fixedInViewport]="fixedInViewport"
   ></app-sidenav>
   </mat-sidenav>
+  <mat-sidenav-content class="container">
+    <main>
+      <router-outlet/>
+    </main>
+  </mat-sidenav-content>
 </mat-sidenav-container>

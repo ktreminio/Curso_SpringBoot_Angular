@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.is-active {
+  color: #0000ff !important;
+}
+
+.table-header {
+  background-color: #FAFAFA !important;
+  font-weight: bold !important;
+}
+
+.table-paginator {
+  background-color: #FAFAFA !important;
+}
+
+.w-100{
+    width:100%;
+}

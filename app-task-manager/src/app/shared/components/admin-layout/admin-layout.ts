@@ -1,9 +1,9 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { Header } from "../navigation/header/header";
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { MatDrawerMode, MatSidenav, MatSidenavContainer } from '@angular/material/sidenav';
-import { map } from 'rxjs';
+import { MatDrawerMode, MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { Sidenav } from "../navigation/sidenav/sidenav";
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-admin-layout',
@@ -11,18 +11,19 @@ import { Sidenav } from "../navigation/sidenav/sidenav";
     Header,
     MatSidenav,
     MatSidenavContainer,
+    MatSidenavContent,
+    RouterOutlet,
     Sidenav
 ],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.css',
 })
-export class AdminLayout implements OnInit {
+export class AdminLayout implements OnInit, AfterViewInit {
   // @ViewChild obtiene una referencia al componente MatSidenav que está en el HTML.
   @ViewChild('sidenav') sidenav!: MatSidenav;
 
   fixedInViewport = true; // indica si el menú queda fijo.
   mode: MatDrawerMode = 'side'; //define cómo aparece. 'side': el menú siempre está visible al lado. 'over': el menú aparece encima del contenido.
-  opened = true; // indica si inicia abierto.
   layoutGap = '64'; // espacio que deja el contenido.
 
   constructor(
@@ -30,37 +31,38 @@ export class AdminLayout implements OnInit {
   ){}
 
   ngOnInit(): void {
-
     // Aquí empieza a observar todos los tamaños de pantalla.
-    const breakpoints = (Object as any).values(Breakpoints);
-    this.bpo.observe(breakpoints)
-    .pipe(map(bst => bst.matches)) // map forma parte de RxJS, que se usa para transformar los datos que emite un observable.
-    .subscribe(matched => {
+    this.bpo.observe([
+        Breakpoints.XSmall,
+        Breakpoints.Small
+    ]).subscribe(() => {
       this.determineSidenavMode();
-      this.determineLayoutGap();
     });
   }
 
-  private determineSidenavMode(): void {
-    if (
-      this.isExtraSmallDevice() ||
-      this.isSmallDevice()
-    ) {
-      this.fixedInViewport = false;
-      this.mode = 'over';
-      this.opened = false;
-      return;
-    } else {
-      this.fixedInViewport = true;
-      this.mode = 'side';
-      if (this.sidenav) {
-        this.sidenav.open();
-      }
-    }
+  ngAfterViewInit(): void {
+    this.determineSidenavMode();
   }
 
-  private determineLayoutGap(): void {
-    this.layoutGap = '64';
+  private determineSidenavMode(): void {
+    if (this.isExtraSmallDevice() || this.isSmallDevice()) {
+
+      this.fixedInViewport = false;
+      this.mode = 'over';
+
+      if (this.sidenav) {
+        this.sidenav.close();
+      }
+
+      return;
+    }
+
+    this.fixedInViewport = true;
+    this.mode = 'side';
+
+    if (this.sidenav) {
+      this.sidenav.open();
+    }
   }
 
   public isExtraSmallDevice(): boolean {

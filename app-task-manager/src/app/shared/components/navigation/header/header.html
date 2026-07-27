@@ -1,7 +1,7 @@
 <header>
   <mat-toolbar color="primary">
     @if (!fixedInViewport) {
-      <button mat-icon-button (click)="onToggleSidenav()">
+      <button class="btn-menu" mat-icon-button (click)="onToggleSidenav()">
         <mat-icon>menu</mat-icon>
       </button>
     }
@@ -9,14 +9,14 @@
       <a mat-icon-button routerLink="/task"><mat-icon>task</mat-icon></a>
     </div>
     <div>
-      <a routerLink="/task">TASK</a>
+      <a class="fw-bold" routerLink="/task">TASK MANAGER</a>
     </div>
     <span class="spacer"></span>
     <div [matMenuTriggerFor]="accountMenu" class="userName">
       <!--{{userProfile?.username}}-->
     </div>
     <div>
-      <button mat-icon-button [matMenuTriggerFor]="accountMenu">
+      <button class="btn-account" mat-icon-button [matMenuTriggerFor]="accountMenu">
         <mat-icon>account_circle</mat-icon>
       </button>
       <mat-menu #accountMenu="matMenu">

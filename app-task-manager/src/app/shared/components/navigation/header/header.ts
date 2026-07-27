@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -12,6 +13,7 @@ import { RouterLink } from '@angular/router';
     MatIcon,
     MatMenuModule,
     MatDivider,
+    MatButtonModule,
     RouterLink
   ],
   templateUrl: './header.html',

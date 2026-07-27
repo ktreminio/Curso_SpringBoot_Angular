@@ -1,0 +1,34 @@
+mat-sidenav {
+  background: linear-gradient(
+    180deg,
+    #1565c0 0%,
+    #0d47a1 100%
+  );
+
+  color: white;
+  border-radius: 0px;
+}
+
+mat-sidenav mat-icon,
+mat-sidenav a,
+mat-sidenav .mdc-list-item__primary-text {
+  color: inherit;
+}
+
+.container {
+  min-height: calc(100vh - 64px);
+  margin-top: 64px;
+  overflow-y: hidden;
+}
+
+main {
+  padding: 24px;
+}
+
+.menu {
+  min-width: 175px;
+}
+
+.sidenav-navigation {
+  top: 64px;
+}
