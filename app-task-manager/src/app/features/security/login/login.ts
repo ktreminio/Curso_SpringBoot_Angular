@@ -5,6 +5,10 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
+import { IUserLogin } from '../../../core/models/iuser-login';
+import { AppUserAuth } from '../../../core/models/app-user-auth';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -19,21 +23,48 @@ import { Router } from '@angular/router';
   styleUrl: './login.css',
 })
 export class Login {
+  isSubmitting = false;
   loginForm: FormGroup;
 
   constructor(
     private fb: FormBuilder,
+    private authService: AuthService,
     private router: Router
   ) {
     this.loginForm = this.fb.nonNullable.group({
-    username: ['', Validators.required],
-    password: ['', Validators.required]
-  });
+      username: ['', Validators.required],
+      password: ['', Validators.required]
+    });
   }
 
-  login(): void {
-    if (this.loginForm.valid) {
+  get username() {
+    return this.loginForm.get('username')!;
+  }
 
+  get password() {
+    return this.loginForm.get('password')!;
+  }
+
+  async login(): Promise<void> {
+    this.isSubmitting = true;
+
+    const data: IUserLogin = {
+      username: this.username.value,
+      password: this.password.value
+    };
+
+    if (this.loginForm.valid) {
+      this.authService.login(data).subscribe({
+        next: (response: AppUserAuth) => {
+          if (response.isAuthenticated) {
+            this.router.navigate(['/']);
+          }
+        },
+        error: (error: HttpErrorResponse) => {
+          this.isSubmitting = false;
+          this.loginForm.enable();
+        }
+      });
     }
   }
 }

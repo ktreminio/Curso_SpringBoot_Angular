@@ -36,7 +36,8 @@
         mat-raised-button
         color="primary"
         type="submit"
-        [disabled]="loginForm.invalid">
+        [disabled]="!!loginForm.invalid"
+        [disabled]="isSubmitting">
         Iniciar sesión
       </button>
     </form>
