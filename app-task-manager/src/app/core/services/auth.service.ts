@@ -1,25 +1,40 @@
 import { HttpClient } from "@angular/common/http";
-import { Injectable } from "@angular/core";
+import { Inject, Injectable, PLATFORM_ID } from "@angular/core";
 import { IUserLogin } from "../models/iuser-login";
 import { BehaviorSubject, map, Observable } from "rxjs";
 import { AppUserAuth } from "../models/app-user-auth";
 import { ConfigService } from "./config/config.service";
+import { isPlatformBrowser } from "@angular/common";
+import { UserProfile } from "../models/user-profile";
+import { jwtDecode } from 'jwt-decode';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private appUserSubject: BehaviorSubject<AppUserAuth | null>;
+  private userProfileSubject: BehaviorSubject<UserProfile | null>;
   public appUserAuth: Observable<AppUserAuth | null>;
 
   constructor(
     private http: HttpClient,
-    private config: ConfigService
-  ){ this.appUserSubject = this.getUserLoggedIn();
+    private config: ConfigService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.appUserSubject = this.getUserLoggedIn();
     this.appUserAuth = this.appUserSubject.asObservable();
+    this.userProfileSubject = new BehaviorSubject<UserProfile | null>(null);
   }
 
-  login(userLogin: IUserLogin) : Observable<AppUserAuth> {
+  public get userValue(): AppUserAuth | null {
+    return this.appUserSubject.value;
+  }
+
+  public get userProfile$(): Observable<UserProfile | null> {
+    return this.userProfileSubject.asObservable();
+  }
+
+  login(userLogin: IUserLogin): Observable<AppUserAuth> {
     const apiUrl = this.config.getValue('API_URL');
     const url = apiUrl + this.config.getValue('LOGIN_URL');
     const params = new URLSearchParams();
@@ -34,24 +49,74 @@ export class AuthService {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded'
         }
+      }
+    ).pipe(
+      map((response: AppUserAuth) => {
+
+        if (isPlatformBrowser(this.platformId)) {
+          localStorage.setItem(
+            'appUserAuth',
+            JSON.stringify(response)
+          );
+        }
+
+        this.appUserSubject.next(response);
+        this.updateUserProfile();
+
+        return response;
       })
-      .pipe(
-        map(
-          (response: AppUserAuth) => {
-            localStorage.setItem('appUserAuth', JSON.stringify(response));
-            return response;
-          }
-        )
-      );
+    );
+  }
+
+  private updateUserProfile() {
+    const token = this.userValue?.accessToken;
+
+    if (!token) {
+      this.userProfileSubject.next(null);
+      return;
+    }
+
+    try {
+      const decodedToken: any = jwtDecode(token);
+      const userData = decodedToken?.userInformation;
+
+      if (!userData) {
+        this.userProfileSubject.next(null);
+        return;
+      }
+
+      const user = new UserProfile();
+      Object.assign(user, userData);
+      this.userProfileSubject.next(user);
+    } catch (e) {
+      console.error('Error al decodificar el token:', e);
+      this.userProfileSubject.next(null);
+    }
   }
 
   getUserLoggedIn(): BehaviorSubject<AppUserAuth | null> {
-    let appUserAuth = JSON.parse(sessionStorage.getItem('appUserAuth')!);
 
-    if (!appUserAuth) {
-      appUserAuth = null;
+    if (!isPlatformBrowser(this.platformId)) {
+      return new BehaviorSubject<AppUserAuth | null>(null);
     }
 
-    return new BehaviorSubject<AppUserAuth | null>(appUserAuth);
+    const storedUser = localStorage.getItem('appUserAuth');
+
+    if (!storedUser) {
+      return new BehaviorSubject<AppUserAuth | null>(null);
+    }
+
+    return new BehaviorSubject<AppUserAuth | null>(
+      JSON.parse(storedUser)
+    );
+  }
+
+  logout(): void {
+
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('appUserAuth');
+    }
+
+    this.appUserSubject.next(null);
   }
 }

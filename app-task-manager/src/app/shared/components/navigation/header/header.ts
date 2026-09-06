@@ -5,6 +5,8 @@ import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbar } from '@angular/material/toolbar';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../../core/services/auth.service';
+import { UserProfile } from '../../../../core/models/user-profile';
 
 @Component({
   selector: 'app-header',
@@ -24,9 +26,16 @@ export class Header implements OnInit {
   @Input() public fixedInViewport!: boolean;
   @Output() public sidenavToggle = new EventEmitter();
 
-  public userProfile: null = null;
+  userProfile!: UserProfile;
+
+  constructor(
+    private auth: AuthService
+  ) {}
 
   ngOnInit(): void {
+    this.auth.userProfile$.subscribe((user) => {
+      this.userProfile = user!;
+    });
   }
 
   public onToggleSidenav = () => {

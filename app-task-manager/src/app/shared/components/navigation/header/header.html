@@ -13,7 +13,7 @@
     </div>
     <span class="spacer"></span>
     <div [matMenuTriggerFor]="accountMenu" class="userName">
-      <!--{{userProfile?.username}}-->
+      {{userProfile?.username}}
     </div>
     <div>
       <button class="btn-account" mat-icon-button [matMenuTriggerFor]="accountMenu">
@@ -22,7 +22,7 @@
       <mat-menu #accountMenu="matMenu">
         <button mat-menu-item>
           <mat-icon>face</mat-icon>
-          <!-- <span>{{userProfile?.firstName}} {{userProfile?.lastName}}</span> -->
+          <span>{{userProfile?.firstName}} {{userProfile?.lastName}}</span>
         </button>
         <mat-divider></mat-divider>
         <button mat-menu-item (click)="signOut()">
