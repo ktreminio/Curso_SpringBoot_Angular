@@ -1,11 +1,13 @@
 import { Routes } from '@angular/router';
 import { AdminLayout } from './shared/components/admin-layout/admin-layout';
 import { AuthLayout } from './features/security/auth-layout/auth-layout';
+import { AuthGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    component: AdminLayout
+    component: AdminLayout,
+    canActivate: [AuthGuard]
   },
   {
     path: 'auth',

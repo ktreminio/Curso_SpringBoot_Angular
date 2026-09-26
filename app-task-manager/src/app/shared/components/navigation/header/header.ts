@@ -45,5 +45,6 @@ export class Header implements OnInit {
   }
 
   public signOut() : void {
+    this.auth.logout();
   }
 }

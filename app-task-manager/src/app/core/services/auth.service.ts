@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { Inject, Injectable, PLATFORM_ID } from "@angular/core";
+import { Inject, Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { IUserLogin } from "../models/iuser-login";
 import { BehaviorSubject, map, Observable } from "rxjs";
 import { AppUserAuth } from "../models/app-user-auth";
@@ -7,6 +7,7 @@ import { ConfigService } from "./config/config.service";
 import { isPlatformBrowser } from "@angular/common";
 import { UserProfile } from "../models/user-profile";
 import { jwtDecode } from 'jwt-decode';
+import { Router } from "@angular/router";
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +16,7 @@ export class AuthService {
   private appUserSubject: BehaviorSubject<AppUserAuth | null>;
   private userProfileSubject: BehaviorSubject<UserProfile | null>;
   public appUserAuth: Observable<AppUserAuth | null>;
+  private router = inject(Router);
 
   constructor(
     private http: HttpClient,
@@ -118,5 +120,33 @@ export class AuthService {
     }
 
     this.appUserSubject.next(null);
+    this.router.navigateByUrl('/auth/login');
+  }
+
+  checkToken(): boolean {
+    if (!isPlatformBrowser(this.platformId)) {
+      return false;
+    }
+
+    const storedUser = localStorage.getItem('appUserAuth');
+    if(!storedUser) return false;
+
+    try {
+      const user: AppUserAuth = JSON.parse(storedUser);
+      const token = user.accessToken;
+
+      const decodedToken: any = jwtDecode(token);
+      const expirationTime = decodedToken.exp * 1000;
+      const remainingTime = expirationTime - Date.now();
+
+      if (remainingTime <= 0) {
+        return false;
+      }
+
+      return true;
+    } catch (e) {
+      console.error('Error en la validacion del token: ', e);
+      return false;
+    }
   }
 }
