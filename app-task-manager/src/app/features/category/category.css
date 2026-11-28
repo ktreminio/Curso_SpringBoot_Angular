@@ -1,0 +1,18 @@
+.header {
+  padding: 0px;
+}
+
+.content {
+  padding: 24px !important;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}

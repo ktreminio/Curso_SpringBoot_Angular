@@ -12,4 +12,8 @@ export class ToastService {
   error(message: string): void {
     toast.error(message);
   }
+
+  info(message: string): void {
+    toast.info(message);
+  }
 }

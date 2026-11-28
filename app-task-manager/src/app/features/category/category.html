@@ -1,1 +1,17 @@
-<p>category works!</p>
+<mat-card>
+  <mat-card-header class="header">
+    <mat-toolbar>
+      <div class="icon">
+        <mat-icon>category</mat-icon>
+      </div>
+      <span>Categorias</span>
+
+      <span class="spacer"></span>
+
+      <button matButton="filled" (click)="newCategory()">Nueva Categoria</button>
+    </mat-toolbar>
+  </mat-card-header>
+  <mat-card-content class="content">
+    <router-outlet></router-outlet>
+  </mat-card-content>
+</mat-card>
