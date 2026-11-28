@@ -1,41 +1,85 @@
+
 :host {
+  --primary: #3f51b5;
+  --primary-dark: #303f9f;
+  --secondary: #673ab7;
+  --text-primary: #20243a;
+  --text-secondary: #667085;
+  --surface: #ffffff;
+  --border: #e4e7f0;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   min-height: 100vh;
-  padding: 20px;
+  min-height: 100dvh;
+  padding: 24px;
   box-sizing: border-box;
 
-  background: linear-gradient(
-    135deg,
-    #3f51b5,
-    #673ab7
-  );
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(255, 255, 255, 0.14),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(103, 58, 183, 0.35),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      var(--primary) 0%,
+      #4b42b5 48%,
+      var(--secondary) 100%
+    );
 }
 
 .login-card {
+  position: relative;
+  z-index: 1;
+
   width: 100%;
   max-width: 420px;
-  padding: 24px;
+  padding: 32px;
   box-sizing: border-box;
-  border-radius: 16px;
+
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
 
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.2);
+    0 24px 60px rgba(25, 25, 70, 0.20),
+    0 4px 12px rgba(25, 25, 70, 0.08);
+
+  animation: login-enter 0.45s ease-out both;
+
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
 mat-card-header {
+  display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
+  text-align: center;
 }
 
 mat-card-title {
+  color: var(--text-primary);
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
 }
 
 mat-card-content {
-  padding: 10px 0;
+  padding: 0;
 }
 
 form {
@@ -48,22 +92,72 @@ mat-form-field {
   width: 100%;
 }
 
-button {
-  width: 100%;
-  height: 48px;
-  margin-top: 10px;
-  font-size: 16px;
+/* Evita que los campos se vean demasiado apretados */
+mat-form-field mat-label {
   font-weight: 500;
 }
 
-@media (max-width: 480px) {
-  .login-card {
-    padding: 20px;
-  }
+mat-error {
+  font-size: 12px;
+}
 
-  mat-card-title {
-    font-size: 24px;
-  }
+/* Botón principal */
+button[mat-raised-button] {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 50px;
+  margin-top: 8px;
+  padding: 0 20px;
+
+  border-radius: 12px;
+  background: var(--primary);
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  box-shadow: 0 5px 12px rgba(63, 81, 181, 0.22);
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+button[mat-raised-button]:hover:not(:disabled) {
+  background: var(--primary-dark);
+  box-shadow: 0 8px 18px rgba(63, 81, 181, 0.30);
+  transform: translateY(-1px);
+}
+
+button[mat-raised-button]:focus-visible {
+  outline: 3px solid rgba(103, 58, 183, 0.35);
+  outline-offset: 3px;
+}
+
+button[mat-raised-button]:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Spinner CSS opcional */
+.auth-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+
+  animation: spinner 0.7s linear infinite;
 }
 
 @keyframes spinner {
@@ -72,18 +166,48 @@ button {
   }
 }
 
-.auth-spinner:before {
-  content: "";
-  box-sizing: border-box;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 20px;
-  height: 20px;
-  margin-top: -10px;
-  margin-left: -10px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  border-top-color: #000000;
-  animation: spinner 0.8s linear infinite;
+@keyframes login-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  mat-card-header {
+    margin-bottom: 22px;
+  }
+
+  mat-card-title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card {
+    animation: none;
+    transition: none;
+  }
+
+  button[mat-raised-button] {
+    transition: none;
+  }
+
+  .auth-spinner {
+    animation-duration: 1.5s;
+  }
 }
